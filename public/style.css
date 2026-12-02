@@ -139,15 +139,15 @@ textarea { resize: vertical; min-height: 44px; }
 .badge.low { background: rgba(255, 255, 255, .96); color: var(--ink-900); border: 1px dashed var(--c); }
 .badge.low .dot { background: var(--c); }
 .card-img .name { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 8px 6px; font-size: 11px; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
-.card-img .quick { position: absolute; left: 6px; right: 6px; bottom: 26px; opacity: 0; transition: opacity .15s; }
-.card-img:hover .quick, .card-img:focus-within .quick { opacity: 1; }
+.card-img .quick { position: absolute; left: 6px; right: 6px; bottom: 26px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.card-img:hover .quick, .card-img:focus-within .quick { opacity: 1; pointer-events: auto; }
 .card-img .quick select { padding: 4px 6px; font-size: 11px; border-radius: 6px; background: rgba(255, 255, 255, .96); box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
 .card-img.done { border-color: color-mix(in srgb, var(--o-400) 55%, white); }
 .card-img .unsupported { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--ink-500); font-size: 11px; text-align: center; padding: 10px; background: var(--ink-100); }
 .card-img .unsupported .icon { width: 28px; height: 28px; color: var(--o-300); }
 .card-img.error img { display: none; }
 .card-img.error .unsupported { display: flex; }
-@media (hover: none) { .card-img .quick { opacity: 1; } .card-img .name { display: none; } }
+@media (hover: none) { .card-img .quick { opacity: 1; pointer-events: auto; } .card-img .name { display: none; } }
 .empty { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--ink-500); background: #fff; border: 1px dashed var(--o-200); border-radius: var(--radius); }
 .empty .icon { width: 48px; height: 48px; color: var(--o-300); stroke-width: 1.5; margin-bottom: 8px; }
 .empty h3 { margin: 0 0 6px; color: var(--ink-900); font-size: 16px; }
