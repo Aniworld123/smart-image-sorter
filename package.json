@@ -1,0 +1,34 @@
+{
+  "name": "smart-image-sorter",
+  "version": "1.0.0",
+  "description": "Sort photos in any folder by people / scenes / content. Built-in on-device AI (TensorFlow.js) or your own AI API (OpenAI, Gemini, Groq, OpenRouter, Anthropic, Ollama). Orange & white UI, English / Vietnamese. Zero-dependency Node.js server.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js && node --check public/app.js && node --check public/i18n.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "image-classification",
+    "photo-sorting",
+    "tensorflowjs",
+    "coco-ssd",
+    "openai",
+    "gemini",
+    "vision",
+    "local-first",
+    "vietnamese"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aniworld123/smart-image-sorter"
+  },
+  "bugs": {
+    "url": "https://github.com/Aniworld123/smart-image-sorter/issues"
+  },
+  "homepage": "https://github.com/Aniworld123/smart-image-sorter#readme"
+}

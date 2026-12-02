@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Image Sorter</title>
+  <meta name="description" content="Sort photos in any folder by people / scenes / content. Built-in on-device AI or your own AI API. English / Vietnamese.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F97316'/%3E%3Crect x='13' y='17' width='38' height='30' rx='5' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='24' cy='27' r='3.5' fill='white'/%3E%3Cpath d='M16 43l10-11 8 8 6-5 9 8' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6 4.6 1.8-4.6 1.8L12 15.8l-1.8-4.6L5.6 9.4l4.6-1.8z"/><path d="M19 15l.7 2.3 2.3.7-2.3.7L19 21l-.7-2.3-2.3-.7 2.3-.7z"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M15 7l2 2M18 4l2 2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo"><svg class="icon"><use href="#i-camera"/></svg></span>
+    <div>
+      <b data-i18n="app.name">Smart Image Sorter</b>
+      <small data-i18n="app.tagline">Sort photos in a folder by people, scenes &amp; content</small>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" title="English">EN</button>
+      <button type="button" data-lang="vi" title="Tiếng Việt">VI</button>
+    </div>
+    <a class="ghost-btn" id="repo-link" href="https://github.com/Aniworld123/smart-image-sorter" target="_blank" rel="noopener">
+      <svg class="icon fill"><use href="#i-github"/></svg><span data-i18n="app.github">GitHub</span>
+    </a>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+
+    <!-- STEP 1 -->
+    <section class="card" id="step-source">
+      <div class="card-head"><span class="step-num">1</span><h2 data-i18n="step1.title">Source folder</h2></div>
+      <label class="field-label" for="folder-input" data-i18n="step1.folder">Folder path</label>
+      <div class="row">
+        <input id="folder-input" class="input" type="text" spellcheck="false" autocomplete="off" data-i18n-ph="step1.folderPh" placeholder="C:\Users\you\Pictures  ·  ~/Pictures">
+        <button type="button" class="icon-btn" id="btn-browse" data-i18n-title="step1.browse" title="Browse folders"><svg class="icon"><use href="#i-folder"/></svg></button>
+      </div>
+      <div class="row small-row">
+        <button type="button" class="link-btn" id="btn-samples" data-i18n="step1.samples">Try the bundled sample folder</button>
+      </div>
+      <label class="check"><input type="checkbox" id="opt-recursive" checked><span data-i18n="step1.recursive">Include subfolders</span></label>
+      <button type="button" class="btn primary block" id="btn-scan"><svg class="icon"><use href="#i-scan"/></svg><span data-i18n="step1.scan">Scan folder</span></button>
+      <div id="scan-result" class="hint hidden"></div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="card" id="step-classify">
+      <div class="card-head"><span class="step-num">2</span><h2 data-i18n="step2.title">Classify</h2></div>
+
+      <div class="seg" id="engine-seg">
+        <button type="button" data-engine="builtin" class="active"><svg class="icon"><use href="#i-chip"/></svg><span data-i18n="step2.builtin">Built-in AI · free</span></button>
+        <button type="button" data-engine="api"><svg class="icon"><use href="#i-key"/></svg><span data-i18n="step2.api">Your AI API</span></button>
+      </div>
+
+      <div id="builtin-panel">
+        <div id="builtin-status" class="status idle">…</div>
+        <div class="hint" data-i18n="step2.builtinHint">Runs on-device in your browser.</div>
+      </div>
+
+      <div id="api-panel" class="hidden">
+        <label class="field-label" for="api-provider" data-i18n="api.provider">Provider</label>
+        <select id="api-provider" class="input"></select>
+        <label class="field-label" for="api-base" data-i18n="api.base">Base URL</label>
+        <input id="api-base" class="input" type="text" spellcheck="false" autocomplete="off">
+        <label class="field-label" for="api-model" data-i18n="api.model">Model (vision)</label>
+        <input id="api-model" class="input" type="text" spellcheck="false" autocomplete="off">
+        <div id="api-key-wrap">
+          <label class="field-label" for="api-key"><span data-i18n="api.key">API key</span> <a id="api-docs" class="link-btn inline" href="#" target="_blank" rel="noopener" data-i18n="api.getKey">Get a key ↗</a></label>
+          <div class="row">
+            <input id="api-key" class="input" type="password" spellcheck="false" autocomplete="off" placeholder="sk-…">
+            <button type="button" class="btn small" id="btn-test" data-i18n="api.test">Test</button>
+          </div>
+          <label class="check"><input type="checkbox" id="api-remember"><span data-i18n="api.remember">Remember key in this browser only</span></label>
+        </div>
+        <label class="field-label" for="api-concurrency" data-i18n="api.concurrency">Parallel requests</label>
+        <select id="api-concurrency" class="input narrow">
+          <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="5">5</option><option value="8">8</option>
+        </select>
+        <div id="api-test-result" class="hint"></div>
+        <div class="hint" data-i18n="api.keyHint">Your key stays on this machine.</div>
+      </div>
+
+      <label class="field-label" for="preset-select" data-i18n="step2.preset">Categories</label>
+      <select id="preset-select" class="input">
+        <option value="people_scenes" data-i18n="step2.preset.people_scenes">People vs. Scenes (2)</option>
+        <option value="detailed" data-i18n="step2.preset.detailed">Detailed (9 categories)</option>
+        <option value="custom" data-i18n="step2.preset.custom">Custom categories…</option>
+      </select>
+      <div id="cat-chips" class="chips"></div>
+      <div class="row small-row" id="cat-add-row">
+        <input id="cat-add-input" class="input" type="text" data-i18n-ph="step2.customPh" placeholder="Family, Travel, Food, Documents, Other">
+        <button type="button" class="btn small" id="btn-cat-add" data-i18n="step2.addCat">Add category</button>
+      </div>
+
+      <label class="field-label" for="extra-instructions" data-i18n="step2.extra">Extra instructions for the AI (optional)</label>
+      <textarea id="extra-instructions" rows="2" data-i18n-ph="step2.extraPh" placeholder='e.g. “Photos of my kids → Family”'></textarea>
+
+      <label class="check"><input type="checkbox" id="opt-only-new" checked><span data-i18n="step2.onlyNew">Skip images that already have a category</span></label>
+
+      <button type="button" class="btn primary block" id="btn-classify"><svg class="icon fill"><use href="#i-play"/></svg><span data-i18n="step2.run">Classify images</span></button>
+      <button type="button" class="btn danger block hidden" id="btn-stop"><svg class="icon"><use href="#i-stop"/></svg><span data-i18n="step2.stop">Stop</span></button>
+      <div id="progress-wrap" class="hidden">
+        <div class="progress"><div id="progress-bar"></div></div>
+        <div id="progress-text" class="hint"></div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="card" id="step-sort">
+      <div class="card-head"><span class="step-num">3</span><h2 data-i18n="step3.title">Sort into folders</h2></div>
+      <label class="field-label" for="output-input" data-i18n="step3.output">Output folder</label>
+      <input id="output-input" class="input" type="text" spellcheck="false" autocomplete="off" data-i18n-ph="step3.outputPh" placeholder="(source folder)/_sorted">
+      <div class="seg" id="mode-seg">
+        <button type="button" data-mode="copy" class="active"><svg class="icon"><use href="#i-copy"/></svg><span data-i18n="step3.copy">Copy (safe)</span></button>
+        <button type="button" data-mode="move"><svg class="icon"><use href="#i-move"/></svg><span data-i18n="step3.move">Move files</span></button>
+      </div>
+      <label class="check"><input type="checkbox" id="opt-group-date"><span data-i18n="step3.groupDate">Add month sub-folders (YYYY-MM)</span></label>
+      <label class="check"><input type="checkbox" id="opt-include-uncat"><span data-i18n="step3.includeUncat">Include unclassified images</span></label>
+      <button type="button" class="btn primary block" id="btn-sort"><svg class="icon"><use href="#i-sort"/></svg><span data-i18n="step3.apply">Sort now</span></button>
+      <div id="sort-result" class="result hidden"></div>
+    </section>
+  </aside>
+
+  <section class="content">
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div id="stats" class="stats"></div>
+        <div class="toolbar-actions">
+          <label class="mini-label" for="sort-by" data-i18n="toolbar.sortBy">Order</label>
+          <select id="sort-by" class="input mini">
+            <option value="name" data-i18n="toolbar.sort.name">Name</option>
+            <option value="date" data-i18n="toolbar.sort.date">Date</option>
+            <option value="category" data-i18n="toolbar.sort.category">Category</option>
+          </select>
+          <button type="button" class="btn small" id="btn-select-all" data-i18n="toolbar.selectAll">Select all</button>
+          <button type="button" class="btn small" id="btn-export"><svg class="icon"><use href="#i-download"/></svg><span data-i18n="toolbar.export">Export CSV</span></button>
+          <button type="button" class="btn small" id="btn-reset"><svg class="icon"><use href="#i-undo"/></svg><span data-i18n="toolbar.resetResults">Reset results</span></button>
+        </div>
+      </div>
+      <div id="filter-chips" class="chips filter"></div>
+    </div>
+
+    <div id="bulk-bar" class="bulk-bar hidden">
+      <span id="bulk-count"></span>
+      <select id="bulk-cat" class="input"></select>
+      <button type="button" class="btn small primary" id="btn-bulk-apply" data-i18n="toolbar.apply">Apply</button>
+      <button type="button" class="btn small" id="btn-bulk-clear" data-i18n="toolbar.clearSel">Clear</button>
+    </div>
+
+    <div id="grid" class="grid"></div>
+  </section>
+</main>
+
+<footer class="footer" data-i18n="footer">Runs 100% on your machine</footer>
+
+<!-- Folder browser -->
+<div class="modal hidden" id="modal-browse" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="dialog">
+    <div class="dialog-head">
+      <h3><svg class="icon"><use href="#i-folder"/></svg> <span data-i18n="browse.title">Choose a folder</span></h3>
+      <button type="button" class="icon-btn" data-close data-i18n-title="common.close"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="dialog-body">
+      <div class="row">
+        <input id="browse-path" class="input" type="text" spellcheck="false" data-i18n-ph="browse.path" placeholder="Path">
+        <button type="button" class="btn small" id="browse-go" data-i18n="browse.go">Go</button>
+        <button type="button" class="btn small" id="browse-home"><svg class="icon"><use href="#i-home"/></svg><span data-i18n="browse.home">Home</span></button>
+        <button type="button" class="btn small" id="browse-up"><svg class="icon"><use href="#i-up"/></svg><span data-i18n="browse.up">Up</span></button>
+      </div>
+      <div class="hint" data-i18n="browse.hint">Click a folder to open it.</div>
+      <div id="browse-list" class="browse-list"></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn primary" id="browse-choose"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="browse.choose">Choose this folder</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Generic confirm -->
+<div class="modal hidden" id="modal-confirm" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="dialog narrow">
+    <div class="dialog-head"><h3 id="confirm-title">—</h3><button type="button" class="icon-btn" data-close><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="dialog-body"><div id="confirm-body"></div><div id="confirm-warn" class="warn-box hidden"></div></div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="confirm-no" data-close data-i18n="common.cancel">Cancel</button>
+      <button type="button" class="btn primary" id="confirm-yes">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox viewer -->
+<div class="modal hidden" id="modal-view" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="viewer">
+    <button type="button" class="nav-btn prev" id="btn-prev" data-i18n-title="grid.prev"><svg class="icon"><use href="#i-left"/></svg></button>
+    <div class="viewer-img"><img id="view-img" alt=""></div>
+    <button type="button" class="nav-btn next" id="btn-next" data-i18n-title="grid.next"><svg class="icon"><use href="#i-right"/></svg></button>
+    <aside class="viewer-side">
+      <div class="viewer-head">
+        <div class="viewer-title" id="view-name">—</div>
+        <button type="button" class="icon-btn" id="btn-view-close" data-i18n-title="grid.close"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="viewer-meta" id="view-meta"></div>
+      <label class="field-label" for="view-cat" data-i18n="grid.assign">Assign category</label>
+      <select id="view-cat" class="input"></select>
+      <div id="view-result" class="viewer-result"></div>
+      <button type="button" class="btn small" id="btn-reclassify"><svg class="icon"><use href="#i-sparkles"/></svg><span data-i18n="grid.reclassify">Re-classify this image</span></button>
+      <div class="hint" data-i18n="grid.shortcut">Shortcuts</div>
+      <div class="viewer-counter" id="view-counter"></div>
+    </aside>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/vendor/tf.min.js"></script>
+<script src="/vendor/coco-ssd.min.js"></script>
+<script src="/i18n.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Dependencies / build
+node_modules/
+*.log
+npm-debug.log*
+
+# Built-in AI model weights are downloaded automatically on first run (~18 MB)
+public/models/
+
+# Output of sorting runs & logs
+_sort*/
+.sort-logs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
